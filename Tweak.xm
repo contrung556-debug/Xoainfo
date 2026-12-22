@@ -1,5 +1,5 @@
 // =====================================================================
-//  XAI Deep — Device fingerprint spoof + jailbreak-detection bypass
+//  XAI Dep — Device fingerprint spoof + jailbreak-detection bypass
 //  iOS 15 ~ 18 · arm64 / arm64e · rootless / roothide
 //
 //  Lớp giả:ffft
