@@ -1,0 +1,9 @@
+Package: com.xoainfo.tweak
+Name: XAI Deep
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Gia lap dau van tay thiet bi + bypass jailbreak detection (rootless / roothide)
+Maintainer: xoainfo
+Author: xoainfo
+Section: Tweaks
+Depends: mobilesubstrate
