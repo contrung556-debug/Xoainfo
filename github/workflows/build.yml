@@ -1,1 +1,95 @@
-1
+# ============================================================
+#  XAI-Deep - GitHub Actions build workflow
+#
+#  CACH DUNG (khong can giai nen tren dien thoai):
+#  1. Vao repo tren github.com (trinh duyet dien thoai cung duoc)
+#  2. Bam "Add file" -> "Create new file"
+#  3. O ten file, go dung:  .github/workflows/build.yml
+#     (go co dau cham o dau, go xong dau / no tu tao thu muc)
+#  4. Dan toan bo noi dung ben duoi vao -> Commit changes
+#  5. Vao tab "Actions" -> "Build XAI-Deep" -> Run workflow
+#  6. Tai file .deb o muc "Artifacts" -> XAI-Deep-deb
+# ============================================================
+
+name: Build XAI-Deep
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Find project root (thu muc co Makefile)
+        run: |
+          if [ -f Makefile ]; then
+            echo "PROJECT_DIR=." >> "$GITHUB_ENV"
+          else
+            D="$(dirname "$(find . -maxdepth 3 -name Makefile -not -path './.git/*' | head -n 1)")"
+            echo "PROJECT_DIR=${D:-.}" >> "$GITHUB_ENV"
+          fi
+          echo "Project dir: ${PROJECT_DIR:-.}"
+
+      - name: Install dependencies
+        run: |
+          brew install ldid xz
+          brew install dpkg || true
+          echo "THEOS=${HOME}/theos" >> "$GITHUB_ENV"
+          echo "${HOME}/theos/bin" >> "$GITHUB_PATH"
+
+      - name: Install Theos
+        run: |
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "${HOME}/theos"
+          "${HOME}/theos/bin/dm.pl" --help > /dev/null 2>&1 || true
+          ls "${HOME}/theos"
+
+      - name: Install iOS SDK
+        run: |
+          git clone --filter=blob:none --no-checkout --depth 1 https://github.com/theos/sdks.git /tmp/sdks
+          cd /tmp/sdks
+          SDK="$(git ls-tree -d --name-only HEAD | sed 's#/$##' | grep -E '^iPhoneOS16\.5\.sdk$' || true)"
+          if [ -z "$SDK" ]; then
+            SDK="$(git ls-tree -d --name-only HEAD | sed 's#/$##' | grep -E '^iPhoneOS16\.[0-9]+\.sdk$' | sort -V | tail -n 1)"
+          fi
+          if [ -z "$SDK" ]; then
+            SDK="$(git ls-tree -d --name-only HEAD | sed 's#/$##' | grep -E '^iPhoneOS1[0-9]\.[0-9]+\.sdk$' | sort -V | tail -n 1)"
+          fi
+          echo "Dung SDK: $SDK"
+          git sparse-checkout init --no-cone
+          git sparse-checkout set "$SDK"
+          git checkout
+          mkdir -p "${THEOS}/sdks"
+          cp -R "$SDK" "${THEOS}/sdks/"
+          ls "${THEOS}/sdks"
+
+      - name: Show environment
+        run: |
+          cd "${PROJECT_DIR:-.}"
+          which make clang ldid
+          clang --version | head -n 1
+          cat control
+
+      - name: Build package (rootless)
+        run: |
+          cd "${PROJECT_DIR:-.}"
+          set -x
+          make clean || true
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless ARCHS="arm64 arm64e" \
+            || ( make clean && make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless ARCHS="arm64" )
+          ls -la packages
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: XAI-Deep-deb
+          path: ${{ env.PROJECT_DIR }}/packages/*.deb
+          if-no-files-found: error
+          retention-days: 30
