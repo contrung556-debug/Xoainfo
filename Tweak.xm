@@ -8,7 +8,7 @@
 //    MobileGestalt (MGCopyAnswer / MGGetStringAnswer / MGGetBoolAnswer ...)
 //    access / stat / lstat / stat64 / lstat64 / fopen / open / opendir
 //    fork / system / popen / getenv / connect(frida) / pthread_getname_np
-//    _dyld_get_image_name / dladdr okj
+//    _dyld_get_image_name / dladdr plif kkng
 //
 // gi  Config: /var/mobile/Library/Preferences/com.xoainfo.tweak.plist
 //    Defaults = { ... }                 -> mặc định cho mọi app
