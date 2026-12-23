@@ -79,10 +79,10 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
         NSMutableArray *list = [NSMutableArray array];
 
         PSSpecifier *g1 = [PSSpecifier groupSpecifierWithName:@"XAI Deep"];
-        [g1 setProperty:@"Giả thông tin máy cho app được chọn trong Filter plist.\nThay đổi xong nhớ Respring." forKey:@"footerText"];
+        [g1 setProperty:@"Giáº£ thÃ´ng tin mÃ¡y cho app ÄÆ°á»£c chá»n trong Filter plist.\nThay Äá»i xong nhá» Respring." forKey:@"footerText"];
         [list addObject:g1];
 
-        PSSpecifier *randCell = [PSSpecifier preferenceSpecifierNamed:@"Random máy"
+        PSSpecifier *randCell = [PSSpecifier preferenceSpecifierNamed:@"Random mÃ¡y"
                                                                target:self
                                                                   set:@selector(setPreferenceValue:specifier:)
                                                                   get:@selector(readPreferenceValue:)
@@ -93,7 +93,7 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
         [randCell setProperty:@YES forKey:@"default"];
         [list addObject:randCell];
 
-        PSSpecifier *matchCell = [PSSpecifier preferenceSpecifierNamed:@"Chỉ bốc máy cùng màn hình"
+        PSSpecifier *matchCell = [PSSpecifier preferenceSpecifierNamed:@"Chá» bá»c mÃ¡y cÃ¹ng mÃ n hÃ¬nh"
                                                                 target:self
                                                                    set:@selector(setMatchValue:specifier:)
                                                                    get:@selector(readMatchValue:)
@@ -103,34 +103,34 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
         [matchCell setProperty:@"RandomMode" forKey:@"key"];
         [list addObject:matchCell];
 
-        PSSpecifier *g2 = [PSSpecifier groupSpecifierWithName:@"Trạng thái"];
-        [g2 setProperty:@"Đọc từ file state của tweak (sau khi app được hook mở lần đầu)." forKey:@"footerText"];
+        PSSpecifier *g2 = [PSSpecifier groupSpecifierWithName:@"Tráº¡ng thÃ¡i"];
+        [g2 setProperty:@"Äá»c tá»« file state cá»§a tweak (sau khi app ÄÆ°á»£c hook má» láº§n Äáº§u)." forKey:@"footerText"];
         [list addObject:g2];
         self.stateSpec = [PSSpecifier groupSpecifierWithName:@""];
         [list addObject:self.stateSpec];
 
         PSSpecifier *g3 = [PSSpecifier groupSpecifierWithName:@"Reset"];
-        [g3 setProperty:@"Xoá máy đang bốc và tăng ReseedToken để lần mở app sau bốc máy khác." forKey:@"footerText"];
+        [g3 setProperty:@"XoÃ¡ mÃ¡y Äang bá»c vÃ  tÄng ReseedToken Äá» láº§n má» app sau bá»c mÃ¡y khÃ¡c." forKey:@"footerText"];
         [list addObject:g3];
 
-        PSSpecifier *resetCell = [PSSpecifier preferenceSpecifierNamed:@"↻  Reset — bốc lại máy"
+        PSSpecifier *resetCell = [PSSpecifier preferenceSpecifierNamed:@"â»  Reset â bá»c láº¡i mÃ¡y"
                                                                 target:self
                                                                    set:NULL
                                                                    get:NULL
                                                                 detail:Nil
                                                                   cell:PSButtonCell
                                                                   edit:Nil];
-        [resetCell setProperty:@selector(resetTapped:) forKey:@"action"];
+        [resetCell setProperty:NSStringFromSelector(@selector(resetTapped:)) forKey:@"action"];
         [list addObject:resetCell];
 
-        PSSpecifier *respringCell = [PSSpecifier preferenceSpecifierNamed:@"⟳  Respring"
+        PSSpecifier *respringCell = [PSSpecifier preferenceSpecifierNamed:@"â³  Respring"
                                                                    target:self
                                                                       set:NULL
                                                                       get:NULL
                                                                    detail:Nil
                                                                      cell:PSButtonCell
                                                                      edit:Nil];
-        [respringCell setProperty:@selector(respringTapped:) forKey:@"action"];
+        [respringCell setProperty:NSStringFromSelector(@selector(respringTapped:)) forKey:@"action"];
         [list addObject:respringCell];
 
         _specifiers = list;
@@ -144,7 +144,7 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
 }
 
 - (void)refreshState {
-    NSString *txt = @"Chưa có dữ liệu — mở app được hook một lần rồi quay lại đây.";
+    NSString *txt = @"ChÆ°a cÃ³ dá»¯ liá»u â má» app ÄÆ°á»£c hook má»t láº§n rá»i quay láº¡i ÄÃ¢y.";
     for (NSString *dir in PrefsDirs()) {
         NSString *path = [dir stringByAppendingPathComponent:kStateName];
         NSDictionary *st = [NSDictionary dictionaryWithContentsOfFile:path];
@@ -153,9 +153,9 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
         NSString *product = st[@"ProductType"];
         if (!model.length) model = @"?";
         if (product.length && ![product isEqualToString:model]) {
-            txt = [NSString stringWithFormat:@"Đang giả: %@ (%@)", model, product];
+            txt = [NSString stringWithFormat:@"Äang giáº£: %@ (%@)", model, product];
         } else {
-            txt = [NSString stringWithFormat:@"Đang giả: %@", model];
+            txt = [NSString stringWithFormat:@"Äang giáº£: %@", model];
         }
         break;
     }
@@ -224,10 +224,10 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
 #pragma mark - Actions
 
 - (void)resetTapped:(PSSpecifier *)sender {
-    UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Reset máy giả"
-                                                                 message:@"Xoá máy đã bốc và bốc lại máy mới ở lần mở app kế tiếp?"
+    UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Reset mÃ¡y giáº£"
+                                                                 message:@"XoÃ¡ mÃ¡y ÄÃ£ bá»c vÃ  bá»c láº¡i mÃ¡y má»i á» láº§n má» app káº¿ tiáº¿p?"
                                                           preferredStyle:UIAlertControllerStyleAlert];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Huỷ" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"Huá»·" style:UIAlertActionStyleCancel handler:nil]];
     __weak XAIDeepPrefsController *weakSelf = self;
     [ac addAction:[UIAlertAction actionWithTitle:@"Reset" style:UIAlertActionStyleDestructive
                                           handler:^(UIAlertAction *a) {
@@ -242,11 +242,11 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
     if ([cur respondsToSelector:@selector(integerValue)]) token = [cur integerValue] + 1;
     [self writeRawKey:@"ReseedToken" value:@(token)];
 
-    // Xoá state: model da boc + cac khoa phu (neu co)
+    // XoÃ¡ state: model da boc + cac khoa phu (neu co)
     for (NSString *dir in PrefsDirs()) {
         NSString *statePath = [dir stringByAppendingPathComponent:kStateName];
         [[NSFileManager defaultManager] removeItemAtPath:statePath error:nil];
-        // Xoá cache cfprefsd cua domain state
+        // XoÃ¡ cache cfprefsd cua domain state
     }
     CFPreferencesSetAppValue(CFSTR("ReseedToken"), (__bridge CFPropertyListRef)@(token),
                              (__bridge CFStringRef)kDomain);
@@ -254,10 +254,10 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
 
     [self refreshState];
 
-    UIAlertController *done = [UIAlertController alertControllerWithTitle:@"Đã reset"
-                                                                  message:@"Mở lại app cần giả sẽ bốc máy khác. Respring trước cho chắc."
+    UIAlertController *done = [UIAlertController alertControllerWithTitle:@"ÄÃ£ reset"
+                                                                  message:@"Má» láº¡i app cáº§n giáº£ sáº½ bá»c mÃ¡y khÃ¡c. Respring trÆ°á»c cho cháº¯c."
                                                            preferredStyle:UIAlertControllerStyleAlert];
-    [done addAction:[UIAlertAction actionWithTitle:@"Đóng" style:UIAlertActionStyleCancel handler:nil]];
+    [done addAction:[UIAlertAction actionWithTitle:@"ÄÃ³ng" style:UIAlertActionStyleCancel handler:nil]];
     __weak XAIDeepPrefsController *weakSelf = self;
     [done addAction:[UIAlertAction actionWithTitle:@"Respring" style:UIAlertActionStyleDefault
                                             handler:^(UIAlertAction *a) {
@@ -268,9 +268,9 @@ static BOOL XAIWriteDict(NSDictionary *dict, NSString *path) {
 
 - (void)respringTapped:(PSSpecifier *)sender {
     UIAlertController *ac = [UIAlertController alertControllerWithTitle:@"Respring"
-                                                                 message:@"Khởi động lại SpringBoard?"
+                                                                 message:@"Khá»i Äá»ng láº¡i SpringBoard?"
                                                           preferredStyle:UIAlertControllerStyleAlert];
-    [ac addAction:[UIAlertAction actionWithTitle:@"Huỷ" style:UIAlertActionStyleCancel handler:nil]];
+    [ac addAction:[UIAlertAction actionWithTitle:@"Huá»·" style:UIAlertActionStyleCancel handler:nil]];
     __weak XAIDeepPrefsController *weakSelf = self;
     [ac addAction:[UIAlertAction actionWithTitle:@"Respring" style:UIAlertActionStyleDestructive
                                           handler:^(UIAlertAction *a) {
