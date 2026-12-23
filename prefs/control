@@ -1,0 +1,9 @@
+Package: com.xoainfo.tweak.prefs
+Name: XAI Deep Prefs
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Giao dien Cai dat (PreferenceLoader) cho XAI Deep, kem nut Reset / Respring.
+Maintainer: xoainfo
+Author: xoainfo
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate
