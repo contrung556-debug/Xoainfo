@@ -10,7 +10,7 @@
 //    fork / system / popen / getenv / connect(frida) / pthread_getname_np
 //    _dyld_get_image_name / dladdr
 //
-//  Config: /var/mobile/Library/Preferences/com.xoainfo.tweak.plist
+// gi  Config: /var/mobile/Library/Preferences/com.xoainfo.tweak.plist
 //    Defaults = { ... }                 -> mặc định cho mọi app
 //    Apps = { "bundle.id" = { ... } }   -> ghi đè theo từng app
 // =====================================================================
