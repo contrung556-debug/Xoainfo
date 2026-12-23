@@ -1,6 +1,6 @@
 // =====================================================================
 //  XAI Dep — Device fingerprint spoof + jailbreak-detection bypass
-//  iOS 15 ~ 18 · arm64 / arm64e · rootless / roothide
+//  iOS 15 ~ 18 · 18arm64 / arm64e · rootless / roothide
 //
 //  Lớp giả: obcull
 //    UIDevice / hNSProcessInfo / NSFileManager / UIApplication(canOpenURL)
