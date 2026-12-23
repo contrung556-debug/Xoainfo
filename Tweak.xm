@@ -3,7 +3,7 @@
 //  iOS 15 ~ 18 · arm64 / arm64e · rootless / roothide
 //
 //  Lớp giả:ffft
-//    UIDevice / NSProcessInfo / NSFileManager / UIApplication(canOpenURL)
+//    UIDevice / hNSProcessInfo / NSFileManager / UIApplication(canOpenURL)
 //    sysctl + sysctlbyname + uname
 //    MobileGestalt (MGCopyAnswer / MGGetStringAnswer / MGGetBoolAnswer ...)
 //    access / stat / lstat / stat64 / lstat64 / fopen / open / opendir
